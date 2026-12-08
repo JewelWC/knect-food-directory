@@ -2,5 +2,25 @@
  "298 De Malmanches Road, Mokihinui 7891": {
   "lat": -41.52149,
   "lng": 171.93961
+ },
+ "173 Palmerston Street, Westport 7825": {
+  "lat": -41.757211,
+  "lng": 171.5991792
+ },
+ "18 Fonblanque Street, Westport 7825": {
+  "lat": -41.7598071,
+  "lng": 171.6022627
+ },
+ "12 Bridge Street, Karamea 7893": {
+  "lat": -41.2520253,
+  "lng": 172.1287052
+ },
+ "Banbury Street, Waimangaroa 7891": {
+  "lat": -41.7133048,
+  "lng": 171.7685991
+ },
+ "278 Palmerston Street, Westport 7825": {
+  "lat": -41.7592877,
+  "lng": 171.5993248
  }
 }
