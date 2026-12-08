@@ -12,7 +12,32 @@ if (!TOKEN) { console.error("Missing AIRTABLE_TOKEN"); process.exit(1); }
 const LOGO_DIR = "logos";
 const F = { name:"Name", segment:"Segment", subtype:"Sub-type", town:"Town / Locality",
   description:"Description", website:"Website", phone:"Public phone", email:"Public email",
-  social:"Social media", logo:"Logo", show:"Show in public directory" };
+  social:"Social media", logo:"Logo", show:"Show in public directory",
+  address:"Address", lat:"Latitude", lng:"Longitude" };
+
+// --- Map positions -------------------------------------------------------
+// Each street address is looked up once with OpenStreetMap's free address finder
+// and remembered in geocache.json, so the daily refresh only looks up new ones.
+// No address in Airtable = the site shows that business at town level only.
+// Optional: add number fields "Latitude" and "Longitude" in Airtable to place a pin by hand.
+const GEO_CACHE = "geocache.json";
+let geo = {};
+try { geo = JSON.parse(fs.readFileSync(GEO_CACHE, "utf8")); } catch (e) {}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function locate(address){
+  if (!address) return null;
+  if (geo[address]) return geo[address];
+  await sleep(1200); // be polite: one lookup a second
+  try {
+    const url = "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=nz&q=" + encodeURIComponent(address);
+    const res = await fetch(url, { headers: { "User-Agent": "knect-food-directory (daily GitHub build)" } });
+    if (!res.ok) return null;
+    const j = await res.json();
+    if (!j.length) { console.warn("No map position found for:", address); return null; }
+    geo[address] = { lat: +j[0].lat, lng: +j[0].lon };
+    return geo[address];
+  } catch (e) { console.warn("lookup fail", address, e.message); return null; }
+}
 
 async function airtable(offset){
   const params = new URLSearchParams();
@@ -56,14 +81,18 @@ function ext(att){
       const file=`${LOGO_DIR}/${rec.id}.${ext(a)}`;
       try{ if(await download(a.url,file)) logo=file; }catch(e){ console.warn("logo fail",f[F.name],e.message); }
     }
+    const address = (f[F.address] || "").trim();
+    let pos = (typeof f[F.lat] === "number" && typeof f[F.lng] === "number") ? { lat: f[F.lat], lng: f[F.lng] } : await locate(address);
     out.push({
       name:f[F.name]||"", segment:f[F.segment]||"", subtype:f[F.subtype]||"",
       town:f[F.town]||"", description:f[F.description]||"", website:f[F.website]||"",
-      phone:f[F.phone]||"", email:f[F.email]||"", social:f[F.social]||"", logo
+      phone:f[F.phone]||"", email:f[F.email]||"", social:f[F.social]||"", logo,
+      address, lat: pos ? pos.lat : null, lng: pos ? pos.lng : null
     });
   }
+  fs.writeFileSync(GEO_CACHE, JSON.stringify(geo, null, 1));
   out.sort((a,b)=>a.name.localeCompare(b.name));
   const stamp=new Date().toLocaleDateString("en-NZ",{day:"numeric",month:"long",year:"numeric",timeZone:"Pacific/Auckland"});
   fs.writeFileSync("data.json", JSON.stringify({updated:stamp, org:"KNECT — Buller Food Network", records:out}, null, 1));
-  console.log(`Wrote data.json with ${out.length} records, ${out.filter(r=>r.logo).length} logos.`);
+  console.log(`Wrote data.json with ${out.length} records, ${out.filter(r=>r.logo).length} logos, ${out.filter(r=>r.lat!==null).length} street-address pins.`);
 })().catch(e=>{ console.error(e); process.exit(1); });

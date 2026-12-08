@@ -12,7 +12,10 @@
    "phone": "",
    "email": "",
    "social": "",
-   "logo": "logos/recEO7Crk6plalZ3u.jpg"
+   "logo": "logos/recEO7Crk6plalZ3u.jpg",
+   "address": "12 Bridge Street, Karamea 7893",
+   "lat": null,
+   "lng": null
   },
   {
    "name": "El Fogón del Sur",
@@ -24,7 +27,10 @@
    "phone": "021 150 3648",
    "email": "fogondelsurnz@gmail.com",
    "social": "https://www.facebook.com/elfogondelsur/",
-   "logo": "logos/recobk2TudTXqI4wX.jpg"
+   "logo": "logos/recobk2TudTXqI4wX.jpg",
+   "address": "",
+   "lat": null,
+   "lng": null
   },
   {
    "name": "Espresso Lane",
@@ -36,7 +42,10 @@
    "phone": "",
    "email": "",
    "social": "https://www.instagram.com/espressolane_/",
-   "logo": "logos/recR4n7uPBSANRu36.jpg"
+   "logo": "logos/recR4n7uPBSANRu36.jpg",
+   "address": "",
+   "lat": null,
+   "lng": null
   },
   {
    "name": "Fresh Choice Westport",
@@ -48,7 +57,10 @@
    "phone": "",
    "email": "chris.jennens@freshchoicewestport.com",
    "social": "",
-   "logo": "logos/rec5DB9B2L0VVLgro.jpg"
+   "logo": "logos/rec5DB9B2L0VVLgro.jpg",
+   "address": "18 Fonblanque Street, Westport 7825",
+   "lat": null,
+   "lng": null
   },
   {
    "name": "Interfood Grocery",
@@ -60,7 +72,10 @@
    "phone": "",
    "email": "interfood278@gmail.com",
    "social": "",
-   "logo": "logos/rece8DhoUQtleN6EO.jpg"
+   "logo": "logos/rece8DhoUQtleN6EO.jpg",
+   "address": "278 Palmerston Street, Westport 7825",
+   "lat": null,
+   "lng": null
   },
   {
    "name": "Kawatiri Coffee Roasting",
@@ -72,7 +87,10 @@
    "phone": "",
    "email": "admin@kawatiri.coffee",
    "social": "",
-   "logo": "logos/rece7t2DTJk0dxzYw.jpg"
+   "logo": "logos/rece7t2DTJk0dxzYw.jpg",
+   "address": "",
+   "lat": null,
+   "lng": null
   },
   {
    "name": "Shortjaw Brewing",
@@ -84,7 +102,10 @@
    "phone": "",
    "email": "luke@shortjaw.co.nz",
    "social": "",
-   "logo": "logos/reczFo8aa03ILwAFT.png"
+   "logo": "logos/reczFo8aa03ILwAFT.png",
+   "address": "",
+   "lat": null,
+   "lng": null
   },
   {
    "name": "The Cowshed Cafe",
@@ -96,7 +117,10 @@
    "phone": "",
    "email": "thefolk@gentleannie.co.nz",
    "social": "",
-   "logo": "logos/reccebzCDmcAfXSCH.jpg"
+   "logo": "logos/reccebzCDmcAfXSCH.jpg",
+   "address": "298 De Malmanches Road, Mokihinui 7891",
+   "lat": -41.52149,
+   "lng": 171.93961
   },
   {
    "name": "Tu Meke Tucker",
@@ -108,7 +132,10 @@
    "phone": "",
    "email": "tumeketrade@gmail.com",
    "social": "https://www.facebook.com/profile.php?id=61588143939022",
-   "logo": "logos/rec1AO7dELcadloYN.jpg"
+   "logo": "logos/rec1AO7dELcadloYN.jpg",
+   "address": "",
+   "lat": null,
+   "lng": null
   },
   {
    "name": "Whanake Gallery Espresso Bar",
@@ -120,7 +147,10 @@
    "phone": "",
    "email": "sales@whanake.co.nz",
    "social": "https://www.facebook.com/p/Whanake-Gallery-Espresso-Bar-100063531127586/",
-   "logo": "logos/rec2dcyJB2dPI0DzH.jpg"
+   "logo": "logos/rec2dcyJB2dPI0DzH.jpg",
+   "address": "173 Palmerston Street, Westport 7825",
+   "lat": null,
+   "lng": null
   }
  ]
 }

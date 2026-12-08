@@ -8,11 +8,28 @@ refresh manually).
 Free to host on GitHub Pages. No coding needed — everything below is done in the
 GitHub website.
 
+## Version 2: now with a map (18 November 2026)
+This is the directory with a map added above the listings. The original, without
+the map, is still in the `knect-food-directory` folder next door.
+
+**To preview on your own computer:** double-click `index.html`. You need to be online
+for the map background to load.
+
+**How pins work**
+- A business with a street address in the Airtable **Address** field gets a solid pin on that spot.
+- A business with no address gets a faded pin at its town. Leave Address blank for anyone
+  who doesn't want their exact location shown (home-based growers, for example).
+- If a pin lands in the wrong place, add two number fields in Airtable called `Latitude`
+  and `Longitude` and type the right spot in. Those win over the address.
+- Search and the category and locality filters move the pins as well as the cards.
+
 ## What's in this folder
 - `index.html` — the branded directory page (design, search, filters)
 - `data.json` — the list of businesses (auto-updated by the builder)
 - `build.js` — the builder that pulls from Airtable and saves logos
 - `logos/` — business logos, saved here automatically
+- `vendor/` — the map software (Leaflet), kept here so the site doesn't depend on anyone else's server
+- `geocache.json` — remembered map positions, so each address is only looked up once
 - `.github/workflows/update-directory.yml` — the daily auto-refresh
 - `.nojekyll` — tells GitHub Pages to serve the files as-is
 
